@@ -1,0 +1,64 @@
+
+
+#Product List
+
+products = [
+    {"name": "Mouse", "price": 450, "rating": 4.5},
+    {"name": "Keyboard", "price": 800, "rating": 4.7},
+    {"name": "USB Cable", "price": 250, "rating": 4.2},
+    {"name": "Headphones", "price": 1500, "rating": 4.8},
+    {"name": "Notebook", "price": 120, "rating": 3.9},
+    {"name": "Pen Drive", "price": 480, "rating": 4.1},
+    {"name": "Power Bank", "price": 499, "rating": 4.6},
+    {"name": "Phone Stand", "price": 350, "rating": 4.4}
+]
+
+print("=" * 60)
+print("ALL PRODUCTS")
+print("=" * 60)
+
+for product in products:
+    print(product)
+
+
+# Filter Products
+
+
+filtered_products = list(
+    filter(
+        lambda p: p["price"] < 500 and p["rating"] > 4,
+        products
+    )
+)
+
+print("\n" + "=" * 60)
+print("FILTERED PRODUCTS")
+print("=" * 60)
+
+for product in filtered_products:
+    print(product)
+
+
+#Sort by Rating then Price
+
+
+sorted_products = sorted(
+    filtered_products,
+    key=lambda p: (p["rating"], p["price"])
+)
+
+print("\n" + "=" * 60)
+print("SORTED PRODUCTS")
+print("=" * 60)
+
+for product in sorted_products:
+    print(
+        f"Name   : {product['name']}"
+    )
+    print(
+        f"Price  : ₹{product['price']}"
+    )
+    print(
+        f"Rating : ⭐ {product['rating']}"
+    )
+    print("-" * 30)
